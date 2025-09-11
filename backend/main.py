@@ -284,10 +284,6 @@ def main():
     server = MusicGenServer()
     endpoint_url = server.generate_with_described_lyrics.get_web_url()
 
-    headers = {
-        "Modal-Key": "wk-mwlOuUk8E2Ghoyp5a3tRo5",
-        "Modal-Secret": "ws-7wJnBqMDqP3yBOYO3Z4IFY"
-    }
     request_data = GenerateWithDescribedLyricsRequest(
         prompt="Pop, bright",
         described_lyrics="A cheerful song about sunshine and happiness",
@@ -295,7 +291,7 @@ def main():
     )
     payload = request_data.model_dump()
 
-    response = requests.post(endpoint_url, json=payload, headers=headers)
+    response = requests.post(endpoint_url, json=payload)
     response.raise_for_status()
     result = GenerateMusicResponseS3(**response.json())
     print(f"Success: {result.s3_key} {result.cover_image_s3_key} {result.categories}")
